@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Kamu ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #ffeef2;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 80%;
+            max-width: 400px;
+            z-index: 10;
+        }
+        h1 { color: #d63384; font-size: 1.5rem; }
+        p { color: #555; line-height: 1.6; }
+        .heart {
+            font-size: 50px;
+            color: #ff4757;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .heart:hover { transform: scale(1.2); }
+        .hidden-message {
+            display: none;
+            margin-top: 20px;
+            font-weight: bold;
+            color: #d63384;
+            animation: fadeIn 1s ease-in;
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        /* Animasi Hati Berjatuhan */
+        .floating-heart {
+            position: absolute;
+            color: #ffb6c1;
+            font-size: 20px;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="heart" onclick="showSurprise()">❤️</div>
+        <h1>Halo, Kamu!</h1>
+        <p>Tadinya mau ngomong langsung, tapi kodenya lebih berani dari orangnya.</p>
+        <p>Coba klik hatinya...</p>
+        
+        <div id="message" class="hidden-message">
+            Kamu itu seperti <code>Ctrl + S</code> di hidupku... <br>
+            Sangat berarti karena tanpamu, semuanya terasa sia-sia. ✨
+        </div>
+    </div>
+
+    <script>
+        function showSurprise() {
+            // Tampilkan pesan
+            document.getElementById('message').style.display = 'block';
+            
+            // Buat hujan hati
+            for (let i = 0; i < 30; i++) {
+                createHeart();
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerText = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            heart.style.opacity = Math.random();
+            document.body.appendChild(heart);
+            
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+    </script>
+</body>
+</html>
